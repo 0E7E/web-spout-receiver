@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09111d" />
+    <title>Spout Receiver</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Spout Receiver ホーム">
+          <span class="brand-mark">S</span>
+          <span>Spout <strong>Receiver</strong></span>
+        </a>
+        <div class="status" aria-live="polite">
+          <i id="status-dot"></i><span id="status-text">切断中</span>
+        </div>
+      </header>
+
+      <section class="viewer-section" aria-label="受信映像">
+        <div class="viewer-frame" id="viewer-frame">
+          <canvas id="video-canvas" width="1280" height="720" aria-label="受信映像"></canvas>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">⌁</div>
+            <p>Spout ストリームを待機中</p>
+            <small>接続するか、テストパターンを開始してください</small>
+          </div>
+          <div class="stream-label" id="stream-label" hidden>LIVE</div>
+        </div>
+        <div class="viewer-meta">
+          <span id="resolution">— × —</span>
+          <span class="separator">•</span>
+          <span id="fps">— fps</span>
+          <span class="separator">•</span>
+          <span id="frame-count">0 frames</span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="接続設定">
+        <label class="url-field">
+          <span>WebSocket relay</span>
+          <input id="relay-url" type="url" value="ws://localhost:8080" spellcheck="false" />
+        </label>
+        <button class="button primary" id="connect-button">接続</button>
+        <button class="button" id="test-button">テストパターン</button>
+        <button class="button icon-button" id="fullscreen-button" title="全画面表示" aria-label="全画面表示">⛶</button>
+      </section>
+
+      <aside class="help-card">
+        <div>
+          <span class="eyebrow">BRIDGE PROTOCOL</span>
+          <h1>Spout をブラウザへ</h1>
+          <p>ネイティブの Spout sender から取得したフレームを、WebSocket 経由で JPEG / PNG バイナリとして送信します。</p>
+        </div>
+        <code>ws.send(frameBlob)</code>
+      </aside>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

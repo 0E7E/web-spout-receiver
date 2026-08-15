@@ -1,0 +1,4 @@
+liru>=0.2.6
+moderngl>=5.10
+Pillow>=11.0
+websockets>=15.0
